@@ -44,28 +44,13 @@ Nvim = {
 		end
 	},
 
-	plug = {
-		get = function(...)
-			if vim.fn.exists('*plug#') == 1 then
-				Nvim.func['plug#'](...)
-			end
-		end,
-		init = function()
-			if vim.fn.exists('*plug#begin') == 1 then
-				vim.call('plug#begin')
-			end
-		end,
-		close = function()
-			if vim.fn.exists('*plug#end') == 1 then
-				vim.call('plug#end')
-			end
-		end,
-	},
-
 	lazy = {
 		setup = function()
 			local lazypath = Nvim.func.stdpath("data") .. "/lazy/lazy.nvim"
 			if not Nvim.uv.fs_stat(lazypath) then
+				if #vim.api.nvim_list_uis() == 0 then
+					return false
+				end
 				local lazyrepo = "https://github.com/folke/lazy.nvim.git"
 				local out = Nvim.func.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo,
 					lazypath })
@@ -80,6 +65,7 @@ Nvim = {
 				end
 			end
 			Nvim.option.rtp:prepend(lazypath)
+			return true
 		end,
 	},
 }

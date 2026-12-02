@@ -6,8 +6,6 @@ Nvim.option.compatible = false
 Nvim.cmd('filetype plugin indent on')
 Nvim.cmd('syntax on')
 
-Nvim.global.polyglot_disabled = { 'ftdetect', 'ada' }
-
 Nvim.option.backspace:append('indent', 'eol', 'start')
 Nvim.option.whichwrap:append('<>hl[]')
 

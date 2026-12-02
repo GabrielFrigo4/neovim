@@ -2,8 +2,13 @@
 -- Module: NeoVim Lazy Plugin Specifications
 -- ----------------------------------------------------------------
 
-Nvim.lazy.setup()
-local lazy = require("lazy")
+if not Nvim.lazy.setup() then
+	return
+end
+local ok, lazy = pcall(require, "lazy")
+if not ok then
+	return
+end
 
 lazy.setup({
 	spec = {
@@ -115,13 +120,6 @@ lazy.setup({
 						indent = { enable = true },
 					})
 				end
-			end,
-		},
-		{
-			"sheerun/vim-polyglot",
-			lazy = false,
-			config = function()
-				Nvim.global.polyglot_disabled = { 'ftdetect' }
 			end,
 		},
 

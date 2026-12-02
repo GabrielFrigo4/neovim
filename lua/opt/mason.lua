@@ -198,7 +198,10 @@ Nvim.api.nvim_create_user_command('LSPInstall', install_servers,
 -- INICIALIZACAO DE SERVIDORES
 -- ================================
 local function setup_servers()
-	pcall(require("mason").setup)
+	local ok_mason, mason = pcall(require, "mason")
+	if ok_mason then
+		pcall(mason.setup)
+	end
 
 	for _, name in ipairs(servers) do
 		pcall(function()
