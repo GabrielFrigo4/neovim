@@ -12,6 +12,9 @@ Nvim = {
 	isMac = sysname == 'darwin',
 	isLinux = sysname == 'linux',
 	isBSD = sysname:find('bsd') ~= nil,
+	isFreeBSD = sysname == 'freebsd',
+	isOpenBSD = sysname == 'openbsd',
+	isNetBSD = sysname == 'netbsd',
 	sysname = sysname,
 
 	var = vim.v,

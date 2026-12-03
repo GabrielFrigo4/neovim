@@ -68,7 +68,7 @@ if Nvim.isWsl then
 	else
 		Nvim.option.clipboard = "unnamedplus"
 	end
-elseif Nvim.isUnix and (vim.env.DISPLAY ~= nil or vim.env.WAYLAND_DISPLAY ~= nil) then
+elseif Nvim.isUnix and not Nvim.isMac and (vim.env.DISPLAY ~= nil or vim.env.WAYLAND_DISPLAY ~= nil) then
 	if vim.env.WAYLAND_DISPLAY ~= nil and Nvim.func.executable("wl-copy") == 1 and Nvim.func.executable("wl-paste") == 1 then
 		Nvim.global.clipboard = {
 			name = "wl-clipboard",
