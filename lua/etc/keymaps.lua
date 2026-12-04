@@ -17,16 +17,16 @@ local function nrmap(shortcut, command, description)
 	Nvim.keymap.set('', shortcut, command, { desc = description, noremap = true, silent = true })
 end
 
-nrmap('<M-.>', '<C-]>')
-nrmap('<M-,>', '<C-o>')
+nrmap('<M-.>', '<C-]>', 'Jump to tag')
+nrmap('<M-,>', '<C-o>', 'Jump back')
 
-nrmap('<S-tab>', '<C-w>w')
-nrmap('<M-]>', '<C-w>w')
-nrmap(';', '<C-w>w')
-nrmap('<M-up>', '<C-w><up>')
-nrmap('<M-down>', '<C-w><down>')
-nrmap('<M-left>', '<C-w><left>')
-nrmap('<M-right>', '<C-w><right>')
+nrmap('<S-tab>', '<C-w>w', 'Cycle next window')
+nrmap('<M-]>', '<C-w>w', 'Cycle next window')
+nrmap(';', '<C-w>w', 'Cycle next window')
+nrmap('<M-up>', '<C-w><up>', 'Focus window up')
+nrmap('<M-down>', '<C-w><down>', 'Focus window down')
+nrmap('<M-left>', '<C-w><left>', 'Focus window left')
+nrmap('<M-right>', '<C-w><right>', 'Focus window right')
 
 local left_keys = { '<C-Left>', '<Esc>[1;5D', '<Esc>[5D', '\x1b[1;5D', '\x1b[5D' }
 local right_keys = { '<C-Right>', '<Esc>[1;5C', '<Esc>[5C', '\x1b[1;5C', '\x1b[5C' }

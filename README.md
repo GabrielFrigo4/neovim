@@ -30,7 +30,7 @@ Este repositório contém a configuração oficial do **NeoVim** de Gabriel Frig
 | :----------------------------------- | :------------------------------------------------------------------------------ |
 | [`TODO.md`](TODO.md)                 | Roadmap estratégico, matriz de status e backlog de evolução                     |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Guia de contribuição, configuração de ganchos Git e quality gates               |
-| [`neovim.sh`](neovim.sh)             | Interface unificada de componente (CLI para test, doctor, update)               |
+| [`neovim.sh`](neovim.sh)             | Interface unificada de componente (CLI para test, doctor, help)                 |
 | [`init.lua`](init.lua)               | Ponto de entrada que carrega em ordem `lib`, `etc` e `opt`                      |
 | [`lua/etc/`](lua/etc/)               | Opções do editor (`options.lua`), atalhos (`keymaps.lua`), autocmds e clipboard |
 | [`lua/lib/`](lua/lib/)               | Bibliotecas auxiliares e utilitários (`nvim.lua`)                               |

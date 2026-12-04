@@ -25,8 +25,8 @@ _nvim_help() {
 		  neovim.sh [comando]
 
 		Comandos:
-		  test      Valida inicializacao limpa do NeoVim em modo headless
-		  doctor    Verifica presenca do binario nvim e ambiente
+		  test      Valida inicialização limpa do NeoVim em modo headless
+		  doctor    Verifica presença do binário nvim e ambiente
 		  help      Exibe esta mensagem de ajuda
 	EOF
 }
