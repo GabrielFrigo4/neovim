@@ -28,3 +28,21 @@ jobs:
 
             - name: Test Headless Startup
               run: nvim --headless -u init.lua -c "quit"
+
+    test-omnios:
+        name: ☀️ OmniOS (illumos) Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v4
+
+            - name: Validate NeoVim Config in OmniOS
+              uses: vmactions/omnios-vm@v1
+              with:
+                  usesh: true
+                  run: |
+                      set -e
+                      test -f init.lua
+                      if command -v nvim >/dev/null 2>&1; then
+                          nvim --headless -u init.lua -c "quit"
+                      fi

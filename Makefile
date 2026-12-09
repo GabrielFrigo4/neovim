@@ -7,7 +7,7 @@ MAKEFLAGS += --no-print-directory -s
 # Makefile: NeoVim Modal Editor
 # ----------------------------------------------------------------
 
-.PHONY: help hooks test headless bench format prettier ci
+.PHONY: actions actions-logs actions-rerun help hooks test headless bench format prettier ci
 
 ### ================================
 ### HELP & DOCUMENTATION
@@ -82,3 +82,33 @@ prettier:
 
 ci: test
 	echo "🚀 NeoVim 100% pronto para produção!"
+
+### ================================
+### GITHUB ACTIONS CLI
+### ================================
+actions:
+	if ! command -v gh > "/dev/null" 2>&1; then \
+		echo "Erro: GitHub CLI (gh) não encontrado."; \
+		exit 1; \
+	fi
+	for _id in $$(gh run list --limit 2 --json databaseId --jq '.[].databaseId'); do \
+		gh run view "$$_id"; \
+	done
+
+actions-logs:
+	if ! command -v gh > "/dev/null" 2>&1; then \
+		echo "Erro: GitHub CLI (gh) não encontrado."; \
+		exit 1; \
+	fi
+	for _id in $$(gh run list --limit 5 --json databaseId,conclusion --jq '.[] | select(.conclusion=="failure" or .conclusion=="cancelled") | .databaseId'); do \
+		gh run view "$$_id" --log-failed; \
+	done
+
+actions-rerun:
+	if ! command -v gh > "/dev/null" 2>&1; then \
+		echo "Erro: GitHub CLI (gh) não encontrado."; \
+		exit 1; \
+	fi
+	for _id in $$(gh run list --limit 5 --json databaseId,conclusion --jq '.[] | select(.conclusion=="failure" or .conclusion=="cancelled") | .databaseId'); do \
+		gh run rerun "$$_id" --failed; \
+	done
