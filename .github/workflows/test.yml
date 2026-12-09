@@ -14,8 +14,8 @@ env:
     FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
-    validate:
-        name: 🔍 NeoVim Configuration Validation
+    linux:
+        name: 🐧 Linux (Ubuntu) Matrix
         runs-on: ubuntu-latest
         steps:
             - name: Checkout Code
@@ -29,20 +29,108 @@ jobs:
             - name: Test Headless Startup
               run: nvim --headless -u init.lua -c "quit"
 
-    test-omnios:
-        name: ☀️ OmniOS (illumos) Matrix
+    freebsd:
+        name: 😈 FreeBSD Matrix
         runs-on: ubuntu-24.04
         steps:
             - name: Checkout Code
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
 
-            - name: Validate NeoVim Config in OmniOS
+            - name: Test Headless Startup in FreeBSD
+              uses: vmactions/freebsd-vm@v1
+              with:
+                  usesh: true
+                  cache-after-prepare: true
+                  envs: "CI GITHUB_ACTIONS"
+                  prepare: |
+                      pkg install -r FreeBSD-ports -y neovim
+                  run: |
+                      nvim --headless -u init.lua -c "quit"
+
+    openbsd:
+        name: 🐡 OpenBSD Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Test Headless Startup in OpenBSD
+              uses: vmactions/openbsd-vm@v1
+              with:
+                  usesh: true
+                  cache-after-prepare: true
+                  envs: "CI GITHUB_ACTIONS"
+                  prepare: |
+                      pkg_add -I neovim
+                  run: |
+                      nvim --headless -u init.lua -c "quit"
+
+    netbsd:
+        name: 🚩 NetBSD Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Validate NeoVim Config in NetBSD
+              uses: vmactions/netbsd-vm@v1
+              with:
+                  usesh: true
+                  cache-after-prepare: true
+                  envs: "CI GITHUB_ACTIONS"
+                  run: |
+                      export PATH="/usr/pkg/bin:/usr/pkg/sbin:/usr/sbin:${PATH}"
+                      test -f init.lua
+                      if command -v nvim > "/dev/null" 2>&1; then
+                          nvim --headless -u init.lua -c "quit"
+                      fi
+
+    illumos:
+        name: ☀️ illumos (OmniOS) Matrix
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Validate NeoVim Config in illumos (OmniOS)
               uses: vmactions/omnios-vm@v1
               with:
                   usesh: true
                   run: |
                       set -e
+                      export PATH="/usr/gnu/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
                       test -f init.lua
-                      if command -v nvim >/dev/null 2>&1; then
+                      if command -v nvim > "/dev/null" 2>&1; then
                           nvim --headless -u init.lua -c "quit"
                       fi
+
+    macos:
+        name: 🍎 macOS (Darwin) Matrix
+        runs-on: macos-latest
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Install Neovim
+              run: brew install neovim
+
+            - name: Test Headless Startup
+              run: nvim --headless -u init.lua -c "quit"
+
+    windows:
+        name: 🪟 Windows (MSYS2 UCRT64) Matrix
+        runs-on: windows-latest
+        steps:
+            - name: Checkout Code
+              uses: actions/checkout@v7
+
+            - name: Setup MSYS2 & Neovim
+              uses: msys2/setup-msys2@v2
+              with:
+                  msystem: UCRT64
+                  update: true
+                  install: mingw-w64-ucrt-x86_64-neovim
+
+            - name: Test Headless Startup
+              shell: msys2 {0}
+              run: nvim --headless -u init.lua -c "quit"
