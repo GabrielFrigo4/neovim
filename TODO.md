@@ -32,7 +32,7 @@
 
 ---
 
-## 📌 Backlog & Próximos Passos
+## 📌 Backlog & Próximas Evoluções
 
 ---
 

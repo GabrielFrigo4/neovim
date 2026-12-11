@@ -7,7 +7,7 @@ MAKEFLAGS += --no-print-directory -s
 # Makefile: NeoVim Modal Editor
 # ----------------------------------------------------------------
 
-.PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel help hooks test headless bench format prettier ci
+.PHONY: actions actions-audit actions-logs actions-logs-all actions-rerun actions-cancel help hooks test headless bench format prettier ci clean
 
 ACTIONS_REPOS = .
 UI            = sh .scripts/ui.sh
@@ -26,6 +26,7 @@ help:
 	_ui_help_cmd "bench"            "Mede tempo de inicialização headless (< 25ms)"; \
 	_ui_help_cmd "format"           "Formata documentações Markdown com Prettier"; \
 	_ui_help_cmd "prettier"         "Formata documentações Markdown com Prettier"; \
+	_ui_help_cmd "clean"            "Remove artefatos temporários e cache local"; \
 	_ui_help_cmd "ci"               "Executa suíte de validação local do NeoVim"; \
 	_ui_help_sec "CI/CD & GitHub Actions:"; \
 	_ui_help_cmd "actions"          "Resumo enxuto dos últimos runs de CI/CD (via gh)"; \
@@ -89,6 +90,12 @@ prettier:
 	else \
 		$(UI) warn "Prettier não encontrado no PATH."; \
 	fi
+
+clean:
+	$(UI) step "Limpando artefatos temporários e cache local..."
+	find . -type d -name "__pycache__" -exec rm -rf {} + 2> "/dev/null" || true
+	find . -type f \( -name "*.pyc" -o -name "*.pyo" -o -name "*~" -o -name ".DS_Store" \) -delete 2> "/dev/null" || true
+	$(UI) ok "Artefatos temporários removidos"
 
 ci: test
 	$(UI) ok "NeoVim 100% pronto para produção"
