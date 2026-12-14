@@ -125,3 +125,9 @@ make ci      # Bateria completa de validação local
 ```
 
 > 🤝 **Instruções Detalhadas:** Consulte o [CONTRIBUTING.md](CONTRIBUTING.md) para convenções de commits, arquitetura FHS em Lua, regras de plugins e quality gates.
+
+---
+
+## 🌐 Plataformas Suportadas (Out-of-the-Box)
+
+- **7 SOs Cidadãos de Primeira Classe:** `Linux`, `FreeBSD`, `Windows`, `macOS`, `OpenBSD`, `NetBSD` e `illumos` — projetado para operar _out-of-the-box_ imediatamente após `git clone`.
