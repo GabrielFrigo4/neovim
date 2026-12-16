@@ -1,20 +1,19 @@
-# ⚡ NeoVim Engineering Principles & Guidelines
-
-> Regras de engenharia e diretrizes de desenvolvimento para a configuração do NeoVim.
-
+---
+description: Regras de engenharia, proteção pcall, estrutura FHS em Lua e startup headless para o NeoVim.
+globs: "**/*"
+always_on: true
 ---
 
-## 🏛️ Invariantes de Código Lua no NeoVim
+# NeoVim — Regras de Engenharia
 
-1. **Robustez no Carregamento:** Todo `require()` em módulos opcionais ou de terceiros (`mason`, `cmp`, `telescope`, `treesitter`) deve ser executado de forma protegida (`pcall`) com valores default seguros.
+Diretrizes de desenvolvimento para a configuração modular em Lua do NeoVim (`${HOME}/.config/nvim`).
+
+## Invariantes de Código Lua
+
+1. **Carregamento protegido:** todo `require()` em módulos opcionais ou de terceiros (`mason`, `cmp`, `telescope`, `treesitter`) deve rodar via `pcall` com valores padrão seguros.
 2. **Separação FHS:**
-    - `etc/`: Apenas opções, atalhos e autocmds de core.
-    - `lib/`: Apenas funções puras e utilitários reutilizáveis.
-    - `opt/`: Apenas setups de plugins externos.
-3. **Arquitetura de Comentários em 3 Camadas:**
-    - Topo: Header Banner com 64 `-` (`-- --------------------------------...`).
-    - Seções: Delimitador com 32 `=` (`-- ================================`).
-    - Subseções: Delimitador com 32 `-` (`-- --------------------------------`).
-    - Sem comentários redundantes dentro das funções.
-4. **Performance de Inicialização:**
-    - Startup em headless (`nvim --headless +qa`) deve ser instantâneo e silencioso.
+    - `lua/etc/`: apenas opções, atalhos e autocmds de core.
+    - `lua/lib/`: apenas funções puras e utilitários reutilizáveis.
+    - `lua/opt/`: apenas setups de plugins externos.
+3. **Comentários em 3 camadas:** topo com 64 `-` (`-- ----...`), seções com 32 `=` (`-- ====...`) e subseções com 32 `-` (`-- ----...`). Não inclua comentários redundantes.
+4. **Performance e validação:** startup em headless (`nvim --headless -u init.lua -c "quit"`), `make test` e `git diff --check` devem encerrar com código `0` e sem erros no `stderr`.
