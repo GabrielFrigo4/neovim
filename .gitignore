@@ -105,9 +105,7 @@ id_ed25519*
 # ================================================================
 # PROJECT & STACK SPECIFIC ARTIFACTS
 # ================================================================
-!.vscode/settings.json
 lazy-lock.json
 /plugin/packer_compiled.lua
-/.luarc.json
 *.kate-swp
 .DS_Store?
