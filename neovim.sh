@@ -25,6 +25,7 @@ _nvim_help() {
 		  neovim.sh [comando]
 
 		Comandos:
+		  update    Atualiza o repositório do NeoVim via git
 		  test      Valida inicialização limpa do NeoVim em modo headless
 		  doctor    Verifica presença do binário nvim e ambiente
 		  help      Exibe esta mensagem de ajuda
@@ -50,8 +51,15 @@ _nvim_doctor() {
 	fi
 }
 
+
+_nvim_update() {
+	echo "🔄 [NeoVim] Atualizando repositório NeoVim..."
+	git -C "${_NVIM_ROOT}" pull --ff-only 2> "/dev/null" || git -C "${_NVIM_ROOT}" pull || true
+}
+
 _cmd="${1:-help}"
 case "${_cmd}" in
+	update)        _nvim_update ;;
 	test|headless) _nvim_test ;;
 	doctor)        _nvim_doctor ;;
 	help|-h|--help) _nvim_help ;;
