@@ -86,10 +86,12 @@ core
 *.core
 vgcore.*
 
+# template:sync:local:start runtime
 # ================================================================
 # NEOVIM RUNTIME ARTIFACTS
 # ================================================================
 lazy-lock.json
+# template:sync:local:end runtime
 
 # ================================================================
 # SECRETS, KEYS & LOCAL ENVIRONMENT
