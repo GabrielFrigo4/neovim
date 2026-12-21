@@ -5,10 +5,14 @@ on:
         branches: [main, master]
     pull_request:
         branches: [main, master]
+    workflow_dispatch:
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
+
+permissions:
+    contents: read
 
 env:
     FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -17,6 +21,7 @@ jobs:
     linux:
         name: 🐧 Linux (Ubuntu)
         runs-on: ubuntu-latest
+        timeout-minutes: 15
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -32,6 +37,7 @@ jobs:
     freebsd:
         name: 😈 FreeBSD
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -50,6 +56,7 @@ jobs:
     openbsd:
         name: 🐡 OpenBSD
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -68,15 +75,15 @@ jobs:
     netbsd:
         name: 🚩 NetBSD
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Validate NeoVim Config in NetBSD
+            - name: Validate Neovim Config in NetBSD
               uses: vmactions/netbsd-vm@v1
               with:
                   usesh: true
-                  cache-after-prepare: true
                   envs: "CI GITHUB_ACTIONS"
                   run: |
                       export PATH="/usr/pkg/bin:/usr/pkg/sbin:/usr/sbin:${PATH}"
@@ -88,14 +95,16 @@ jobs:
     illumos:
         name: ☀️ illumos (OmniOS)
         runs-on: ubuntu-latest
+        timeout-minutes: 20
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
-            - name: Validate NeoVim Config in illumos (OmniOS)
+            - name: Validate Neovim Config in illumos
               uses: vmactions/omnios-vm@v1
               with:
                   usesh: true
+                  envs: "CI GITHUB_ACTIONS"
                   run: |
                       set -e
                       export PATH="/usr/gnu/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
@@ -107,19 +116,21 @@ jobs:
     macos:
         name: 🍎 macOS (Darwin)
         runs-on: macos-latest
+        timeout-minutes: 15
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
 
             - name: Install Neovim
-              run: brew install neovim
+              run: HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 brew install neovim
 
             - name: Test Headless Startup
               run: nvim --headless -u init.lua -c "quit"
 
     windows:
-        name: 🪟 Windows (MSYS2)
+        name: 🪟 Windows
         runs-on: windows-latest
+        timeout-minutes: 15
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -128,7 +139,7 @@ jobs:
               uses: msys2/setup-msys2@v2
               with:
                   msystem: UCRT64
-                  update: true
+                  update: false
                   install: mingw-w64-ucrt-x86_64-neovim
 
             - name: Test Headless Startup
