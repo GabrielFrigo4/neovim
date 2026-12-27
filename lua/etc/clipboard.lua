@@ -5,7 +5,7 @@
 if Nvim.isWsl then
 	if Nvim.func.executable("wl-copy") == 1 and Nvim.func.executable("wl-paste") == 1 then
 		Nvim.global.clipboard = {
-			name = "wl-clipboard (wsl)",
+			name = "wl-clipboard",
 			copy = {
 				["+"] = 'wl-copy --foreground --type text/plain',
 				["*"] = 'wl-copy --foreground --type text/plain',
@@ -22,7 +22,7 @@ if Nvim.isWsl then
 		}
 	elseif Nvim.func.executable("xclip") == 1 then
 		Nvim.global.clipboard = {
-			name = "xclip (wsl)",
+			name = "xclip",
 			copy = {
 				["+"] = 'xclip -i -selection clipboard',
 				["*"] = 'xclip -i -selection clipboard',
